@@ -266,45 +266,16 @@ a.tile:hover { color: var(--ink); transform: translateY(-4px); border-radius: ca
 a.tile:hover .go span { transform: translateX(5px); }
 a.tile:hover .go .out { transform: translate(3px, -3px); }
 
-.tile.oms, .tile.vb { background: var(--orange); color: var(--on-color); }
-.tile.oms { grid-column: span 4; grid-row: span 2; min-height: 400px; padding: 30px; }
-.tile.oms h2 { font-size: clamp(2.5rem, 6.4vw, 4.75rem); font-weight: 900; letter-spacing: -.055em; line-height: .88; margin: 14px 0 16px; }
-.tile.oms p { font-size: 1.05rem; max-width: 27em; opacity: .88; }
-.tile.cv { grid-column: span 2; background: var(--ink); color: var(--bg); }
-.tile.music { grid-column: span 2; background: var(--cobalt); color: #fff; }
-.tile.vb { background: var(--volt); }
+.tile.cv { background: var(--ink); color: var(--bg); }
+.tile.music { background: var(--cobalt); color: #fff; }
+.tile.vb { background: var(--volt); color: var(--on-color); }
 .tile.vb h2, .tile.vb p { max-width: calc(100% - 96px); }
-a.tile.oms:hover, a.tile.vb:hover { color: var(--on-color); }
+a.tile.vb:hover { color: var(--on-color); }
 a.tile.cv:hover { color: var(--bg); }
 a.tile.music:hover { color: #fff; }
 
 /* tile decorations: pure CSS, sit behind the text */
 .deco { position: absolute; z-index: -1; pointer-events: none; }
-
-.eq {
-  right: 26px;
-  bottom: 0;
-  height: 62%;
-  width: min(46%, 300px);
-  display: flex;
-  align-items: flex-end;
-  gap: 7px;
-}
-.eq i {
-  flex: 1;
-  height: 100%;
-  background: #111110;
-  border-radius: 5px 5px 0 0;
-  transform-origin: bottom;
-  transform: scaleY(var(--h, .5));
-  animation: eq 1.5s ease-in-out infinite alternate;
-  animation-delay: calc(var(--d, 0) * -1s);
-  animation-play-state: paused;
-}
-.tile.oms:hover .eq i, .tile.oms:focus-visible .eq i { animation-play-state: running; }
-@keyframes eq {
-  to { transform: scaleY(calc(1.12 - var(--h, .5))); }
-}
 
 .vinyl {
   right: -70px;
@@ -367,16 +338,9 @@ a.tile.music:hover { color: #fff; }
 }
 .tile.gh:hover .code { color: var(--accent); letter-spacing: 0; }
 
-@media (max-width: 860px) {
-  .tile.oms { grid-column: 1 / -1; grid-row: auto; min-height: 380px; }
-  .tile.cv, .tile.music { grid-column: span 3; }
-  .eq { height: 38%; width: 40%; opacity: .9; }
-}
 @media (max-width: 600px) {
   .bento { gap: 12px; }
-  .tile, .tile.cv, .tile.music { grid-column: 1 / -1; min-height: 200px; }
-  .tile.oms { min-height: 0; padding: 24px 24px 120px; }
-  .eq { height: 92px; left: 24px; right: 24px; width: auto; }
+  .tile { grid-column: 1 / -1; min-height: 200px; }
 }
 
 /* entrance: quick staggered rise */
