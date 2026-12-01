@@ -509,6 +509,7 @@ a.project:hover .arrow { color: var(--accent); transform: translate(3px, -3px); 
 .tiles .tile { grid-column: auto; min-height: 0; padding: 22px; }
 .tiles .tile h3 { font-size: 1.35rem; margin: 8px 0 6px; }
 .tiles .tile .go { padding-top: 16px; font-size: .9rem; }
+.tiles .tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .tiles-note { margin: 18px 0 0; color: var(--muted); }
 @media (max-width: 620px) { .tiles { grid-template-columns: 1fr; } }
 
